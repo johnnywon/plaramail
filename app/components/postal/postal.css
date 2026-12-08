@@ -389,6 +389,20 @@ html:has(.postal), html:has(.postal) body { background: var(--pg-base, #141518);
 .pg-rail-foot { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-top: 1px solid var(--pg-line); width: 100%; }
 .pg-rail-foot button { width: 40px; height: 34px; display: flex; align-items: center; justify-content: center; color: var(--pg-text-5); }
 .pg-rail-foot button:hover { background: var(--pg-hover); color: var(--pg-text-2); }
+/* Each rail icon draws its line in its own hue; lightness and chroma follow the theme. Counts stay neutral. */
+.pg-navrail [data-tone] { --pg-tone-l: 0.78; --pg-tone-c: 0.15; color: oklch(var(--pg-tone-l) var(--pg-tone-c) var(--pg-tone-h)); }
+.postal[data-theme="light"] .pg-navrail [data-tone] { --pg-tone-l: 0.55; --pg-tone-c: 0.17; }
+.pg-navrail [data-tone]:hover, .pg-navrail [data-tone][aria-current="true"] { --pg-tone-l: 0.86; }
+.postal[data-theme="light"] .pg-navrail [data-tone]:hover, .postal[data-theme="light"] .pg-navrail [data-tone][aria-current="true"] { --pg-tone-l: 0.48; }
+.pg-navrail [data-tone="inbox"] { --pg-tone-h: 250; }
+.pg-navrail [data-tone="starred"] { --pg-tone-h: 85; }
+.pg-navrail [data-tone="drafts"] { --pg-tone-h: 300; }
+.pg-navrail [data-tone="sent"] { --pg-tone-h: 195; }
+.pg-navrail [data-tone="archive"] { --pg-tone-h: 145; }
+.pg-navrail [data-tone="labels"] { --pg-tone-h: 350; }
+.pg-navrail [data-tone="console"] { --pg-tone-h: 225; }
+.pg-navrail [data-tone="shortcuts"] { --pg-tone-h: 275; }
+.pg-navrail [data-tone="logout"] { --pg-tone-h: 25; }
 
 /* ── Centre ────────────────────────────────────────────────────────── */
 .pg-center { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }

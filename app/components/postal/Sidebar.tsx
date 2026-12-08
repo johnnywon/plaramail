@@ -315,6 +315,7 @@ export function NavRail({
 			<div className="pg-navrail-scroll">
 				<NavLink
 					className="pg-rail-tile"
+					data-tone="inbox"
 					aria-current={globalView === "inbox" || undefined}
 					title={`Inbox, all addresses · ${allUnread ?? 0} unread`}
 					aria-label={`Inbox, all addresses, ${allUnread ?? 0} unread`}
@@ -325,7 +326,7 @@ export function NavRail({
 				</NavLink>
 				{/* TODO(roadmap): "Needs you" and "Agent handled" rail tiles. */}
 				{SECONDARY_VIEWS.slice(0, 4).map(({ view, label, Icon }) => (
-					<NavLink key={view} className="pg-rail-icon" title={label} aria-label={label} aria-current={globalView === view || undefined} {...viewLink(go, scoped(view, null, filter))}>
+					<NavLink key={view} className="pg-rail-icon" data-tone={view} title={label} aria-label={label} aria-current={globalView === view || undefined} {...viewLink(go, scoped(view, null, filter))}>
 						<Icon size={16} />
 					</NavLink>
 				))}
@@ -347,15 +348,15 @@ export function NavRail({
 					);
 				})}
 				<div className="pg-rail-sep" />
-				<button type="button" className="pg-rail-tile" style={{ height: 40 }} title="Labels" aria-label="Labels" onClick={onLabels}>
+				<button type="button" className="pg-rail-tile" data-tone="labels" style={{ height: 40 }} title="Labels" aria-label="Labels" onClick={onLabels}>
 					<LabelsIcon size={16} />
 				</button>
 				<div style={{ flex: 1 }} />
 			</div>
 			<div className="pg-rail-foot">
-				<button type="button" onClick={onConsole} title="Console" aria-label="Console"><TerminalWindowIcon size={16} /></button>
-				<button type="button" onClick={onShortcuts} title={tip("help", "Keyboard shortcuts")} aria-label="Keyboard shortcuts"><KeyboardIcon size={16} /></button>
-				{onLogout && <button type="button" onClick={onLogout} title="Log out" aria-label="Log out"><SignOutIcon size={16} /></button>}
+				<button type="button" data-tone="console" onClick={onConsole} title="Console" aria-label="Console"><TerminalWindowIcon size={16} /></button>
+				<button type="button" data-tone="shortcuts" onClick={onShortcuts} title={tip("help", "Keyboard shortcuts")} aria-label="Keyboard shortcuts"><KeyboardIcon size={16} /></button>
+				{onLogout && <button type="button" data-tone="logout" onClick={onLogout} title="Log out" aria-label="Log out"><SignOutIcon size={16} /></button>}
 			</div>
 		</nav>
 	);
