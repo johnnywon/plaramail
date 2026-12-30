@@ -89,7 +89,7 @@ const Rule = z.object({
 export const AgentBody = z.object({
 	name: z.string().trim().min(1, "Give the agent a name").max(60),
 	job: z.string().trim().min(1, "Describe the agent's job").max(1000),
-	addresses: z.array(z.string().trim().toLowerCase().email()).max(100).optional(),
+	addresses: z.array(z.string().trim().toLowerCase().email("Invalid email")).max(100).optional(),
 	rules: z.array(Rule).max(10).optional(),
 	instructions: z.string().max(4000).optional(),
 	exampleReply: z.string().max(4000).optional(),

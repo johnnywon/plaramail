@@ -23,7 +23,7 @@ import { handleReplyEmail, handleForwardEmail, handleSendEmail } from "./routes/
 import { Folders } from "../shared/folders";
 import type { Env } from "./types";
 import { interpretSearch, MAX_REQUEST_LENGTH } from "./lib/search-interpret";
-import { HeaderValueSchema, MailboxSettingsSchema } from "./lib/schemas";
+import { EmailAddressSchema, HeaderValueSchema, isoDatetimeSchema, MailboxSettingsSchema } from "./lib/schemas";
 import { readPrefs, writePrefs } from "./lib/prefs";
 import { agentModel, modelIdOf } from "./lib/agent-model";
 import { activeModel, catalogFor, clearCatalogCache, languageModel, mergeAgentModelConfig, openRouterZdr, quickModel, readAgentModelConfig, viewOf, writeAgentModelConfig } from "./lib/agent-model";
@@ -70,7 +70,7 @@ type AppContext = Context<MailboxContext>;
 // -- Request body schemas (kept for validation) ---------------------
 
 const CreateMailboxBody = z.object({
-	email: z.string().email(),
+	email: EmailAddressSchema,
 	name: z.string().min(1).max(200),
 	settings: MailboxSettingsSchema.optional(),
 });
@@ -97,7 +97,7 @@ const DraftBody = z.object({
 const BulkBody = z.object({
 	target: z.union([
 		z.object({ threadKeys: z.array(z.string().min(1).max(600)).min(1).max(BULK_MAX_THREADS), view: z.string().max(100), filter: z.string().max(8000).optional() }),
-		z.object({ filter: z.string().max(8000), asOf: z.string().datetime(), expectedCount: z.number().int().min(0) }),
+		z.object({ filter: z.string().max(8000), asOf: isoDatetimeSchema(), expectedCount: z.number().int().min(0) }),
 	]),
 	action: z.discriminatedUnion("type", [
 		z.object({ type: z.enum(["archive", "trash", "restore", "read", "unread", "star", "unstar"]) }),

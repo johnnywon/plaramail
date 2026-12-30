@@ -40,6 +40,19 @@ async function schedule(body, route) {
 const email = (fields = {}) => ({ to: "bob@example.org", from: MAILBOX, subject: "Hi", text: "Hello", ...fields });
 const inMinutes = (m) => new Date(Date.now() + m * 60_000).toISOString();
 
+test("schedule and bulk datetime schemas keep their timestamp formats", async () => {
+	const { isoDatetimeSchema } = await loadTs("workers/lib/schemas.ts");
+	const bulk = isoDatetimeSchema();
+	const schedule = (sendAt) => sched.ScheduleBody.safeParse({ sendAt, mode: "new", email: email() });
+	const utc = "2028-02-29T12:00Z";
+	const offset = "2028-02-29T12:00-0500";
+	assert.equal(bulk.parse(utc), utc);
+	assert.equal(schedule(utc).data?.sendAt, utc);
+	assert.equal(schedule(offset).data?.sendAt, offset);
+	assert.equal(bulk.safeParse(offset).success, false);
+	assert.equal(schedule("2027-02-29T12:00Z").success, false);
+});
+
 test("scheduling refuses a time in the past or under 30 seconds out", async () => {
 	const route = await routeEnv();
 	for (const sendAt of [new Date(Date.now() - 60_000).toISOString(), new Date(Date.now() + 5_000).toISOString()]) {
