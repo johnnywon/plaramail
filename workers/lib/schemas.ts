@@ -52,9 +52,22 @@ export interface AttachmentInfo {
 
 // ── Zod Schemas ────────────────────────────────────────────────────
 
+export function isoDatetimeSchema({ offset = false } = {}) {
+	// Keep accepting timestamps with omitted seconds and compact offsets.
+	const zone = offset ? /(?:Z|[+-]\d{2}:?\d{2})$/ : /Z$/;
+	const time = z.regexes.time({});
+	return z.string().refine((value) => {
+		const match = zone.exec(value);
+		return match !== null && value[10] === "T" &&
+			z.regexes.date.test(value.slice(0, 10)) && time.test(value.slice(11, match.index));
+	}, "Invalid datetime");
+}
+
+export const EmailAddressSchema = z.email("Invalid email");
+
 const RecipientFieldSchema = z.union([
-	z.string().email(),
-	z.array(z.string().email()).min(1),
+	EmailAddressSchema,
+	z.array(EmailAddressSchema).min(1),
 ]);
 
 export const HeaderSafeStringSchema = z.string().max(998).refine((value) => !/[\r\n]/.test(value), {
@@ -70,7 +83,7 @@ export const MailboxSettingsSchema = z.object({
 	fromName: z.string().max(200).optional(),
 	forwarding: z.object({
 		enabled: z.boolean(),
-		email: z.union([z.literal(""), z.string().email()]),
+		email: z.union([z.literal(""), EmailAddressSchema]),
 	}).optional(),
 	signature: z.object({
 		enabled: z.boolean(),
@@ -95,8 +108,8 @@ export const SendEmailRequestSchema = z
 		cc: RecipientFieldSchema.optional(),
 		bcc: RecipientFieldSchema.optional(),
 		from: z.union([
-			z.string().email(),
-			z.object({ email: z.string().email(), name: z.string() }),
+			EmailAddressSchema,
+			z.object({ email: EmailAddressSchema, name: z.string() }),
 		]),
 		subject: HeaderValueSchema,
 		html: z.string().optional(),

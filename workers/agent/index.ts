@@ -11,7 +11,7 @@ import {
 	stepCountIs,
 } from "ai";
 import { z } from "zod";
-import { HeaderValueSchema } from "../lib/schemas";
+import { EmailAddressSchema, HeaderValueSchema } from "../lib/schemas";
 import { verifyDraft } from "../lib/ai";
 import { agentModel, modelIdOf } from "../lib/agent-model";
 import { CHAT_STEP_LIMIT, chatPrepareStep, withStepLimitLine } from "./chat-steps";
@@ -155,7 +155,7 @@ function createEmailTools(env: Env, bound: string | null, { crossAddress = false
 				"Draft a new email (not a reply) and save it to the Drafts folder. Use send_draft to send it. Write the body as plain text — no HTML tags.",
 			parameters: z.object({
 				...where("The address to send from."),
-				to: z.string().email().describe("Recipient email address"),
+				to: EmailAddressSchema.describe("Recipient email address"),
 				subject: HeaderValueSchema
 					.describe("Subject line"),
 				body: z
@@ -183,7 +183,7 @@ function createEmailTools(env: Env, bound: string | null, { crossAddress = false
 				originalEmailId: z
 					.string()
 					.describe("The ID of the email being replied to"),
-				to: z.string().email().describe("Recipient email address"),
+				to: EmailAddressSchema.describe("Recipient email address"),
 				subject: HeaderValueSchema
 					.describe("Subject line (usually 'Re: ...')"),
 				body: z

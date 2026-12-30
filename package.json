@@ -64,7 +64,7 @@
 		"agents": "^0.7.9",
 		"ai": "^6.0.333",
 		"dompurify": "^3.5.0",
-		"hono": "^4.13.20",
+		"hono": "^4.13.26",
 		"isbot": "^5.2.3",
 		"jose": "^6.2.18",
 		"postal-mime": "^2.7.6",
@@ -74,13 +74,10 @@
 		"react-router": "^7.18.6",
 		"remark-gfm": "^4.0.1",
 		"workers-ai-provider": "^3.3.1",
-		"zod": "^3.25.76",
+		"zod": "^4.6.7",
 		"zustand": "^5.1.0"
 	},
 	"overrides": {
-		"@cloudflare/kumo": {
-			"zod": "$zod"
-		},
 		"@tiptap/core": "3.35.0",
 		"@tiptap/pm": "3.35.0",
 		"@tiptap/extensions": "3.35.0",

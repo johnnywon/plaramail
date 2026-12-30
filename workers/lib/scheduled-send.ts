@@ -8,7 +8,7 @@
  * shared send path (workers/store/d1/scheduled.ts).
  */
 import { z } from "zod";
-import { SendEmailRequestSchema } from "./schemas";
+import { isoDatetimeSchema, SendEmailRequestSchema } from "./schemas";
 import type { SendMode, SendEmailRequest } from "./send";
 
 export const SCHEDULE_MIN_LEAD_MS = 30_000;
@@ -22,7 +22,7 @@ export type ScheduleMode = z.infer<typeof ScheduleModeSchema>;
 
 export const ScheduleBody = z
 	.object({
-		sendAt: z.string().datetime({ offset: true }),
+		sendAt: isoDatetimeSchema({ offset: true }),
 		draft_id: z.string().min(1).optional(),
 		mode: ScheduleModeSchema,
 		original_id: z.string().min(1).optional(),

@@ -5,7 +5,7 @@
 import { McpAgent } from "agents/mcp";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { HeaderValueSchema } from "../lib/schemas";
+import { EmailAddressSchema, HeaderValueSchema } from "../lib/schemas";
 import {
 	toolDeleteLabel,
 	toolRenameLabel,
@@ -299,7 +299,7 @@ export class EmailMCP extends McpAgent<Env, unknown, McpProps> {
 				originalEmailId: z
 					.string()
 					.describe("The ID of the email being replied to"),
-				to: z.string().email().describe("Recipient email address"),
+				to: EmailAddressSchema.describe("Recipient email address"),
 				subject: HeaderValueSchema.describe("Subject line (usually 'Re: ...')"),
 				bodyHtml: z
 					.string()
@@ -442,7 +442,7 @@ export class EmailMCP extends McpAgent<Env, unknown, McpProps> {
 			{
 				mailboxId: z.string().describe("The mailbox the email is in. The reply is sent from that address."),
 				emailId: z.string().describe("The received email to reply to: the newest one in its conversation"),
-				expectedRecipients: z.array(z.string().email()).min(1).max(20).describe("replyTarget from get_email, exactly"),
+				expectedRecipients: z.array(EmailAddressSchema).min(1).max(20).describe("replyTarget from get_email, exactly"),
 				text: z.string().min(1).max(100_000).describe("The reply, plain text"),
 				attachments: attachmentsSchema,
 				idempotencyKey: idempotencyKeySchema,
@@ -461,8 +461,8 @@ export class EmailMCP extends McpAgent<Env, unknown, McpProps> {
 			"Send a new email now from one of your addresses. It starts a new conversation and is saved to Sent." + HOLD_NOTE,
 			{
 				mailboxId: z.string().describe("The address to send from"),
-				to: z.array(z.string().email()).min(1).max(20).describe("Recipients"),
-				cc: z.array(z.string().email()).max(20).optional().describe("Copy recipients"),
+				to: z.array(EmailAddressSchema).min(1).max(20).describe("Recipients"),
+				cc: z.array(EmailAddressSchema).max(20).optional().describe("Copy recipients"),
 				subject: HeaderValueSchema.describe("Subject line"),
 				text: z.string().min(1).max(100_000).describe("The email, plain text"),
 				attachments: attachmentsSchema,
